@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta para ti</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #fce4ec;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+
+    .enlace {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      text-decoration: none;
+      color: #e91e63;
+      font-weight: bold;
+    }
+
+    .carta {
+      width: 300px;
+      height: 200px;
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .carta-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 1s;
+      transform-style: preserve-3d;
+    }
+
+    .carta.abierta .carta-inner {
+      transform: rotateY(180deg);
+    }
+
+    .carta-frente, .carta-atras {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 10px;
+    }
+
+    .carta-frente {
+      background: #ff4081;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .carta-atras {
+      background: white;
+      transform: rotateY(180deg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      font-size: 18px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <a href="#" class="enlace" onclick="document.querySelector('.carta').scrollIntoView({ behavior: 'smooth' });">Abrir Carta</a>
+
+  <div class="carta" onclick="this.classList.toggle('abierta')">
+    <div class="carta-inner">
+      <div class="carta-frente">
+        📩 Haz clic para abrir
+      </div>
+      <div class="carta-atras">
+        <strong> Suerte en tu nuevo semestre Nati . Atentamente Panchito <strong> <br>❤️
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
